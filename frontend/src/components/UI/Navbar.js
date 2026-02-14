@@ -21,7 +21,7 @@ function Navbar() {
                 <Logo />
               </NavLink>
               <NavLink to="/">
-                <span className="text-3xl font-bold px-3">CarGo</span>
+                <span className="text-3xl font-bold px-3">Rideshare+</span>
               </NavLink>
             </div>
           </div>
@@ -49,13 +49,13 @@ function Navbar() {
               <>
                 <NavLink
                   to="/profile"
-                  className="bg-primaryOrange-light hover:bg-primaryOrange-light text-white font-semibold py-2 px-4 rounded"
+                  className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
                 >
                   {name}
                 </NavLink>
                 <button
                   onClick={handleLogout}
-                  className="bg-primaryOrange-light hover:bg-primaryOrange-light text-white font-semibold py-2 px-4 rounded"
+                  className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
                 >
                   Logout
                 </button>
@@ -64,13 +64,13 @@ function Navbar() {
               <>
                 <NavLink
                   to="/login"
-                  className="bg-primaryOrange-light hover:bg-primaryOrange-light text-white font-semibold py-2 px-4 rounded"
+                  className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
                 >
                   Login
                 </NavLink>
                 <NavLink
                   to="/register"
-                  className="bg-primaryOrange-light hover:bg-primaryOrange-light text-white font-semibold py-2 px-4 rounded"
+                  className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
                 >
                   Signup
                 </NavLink>
@@ -84,13 +84,13 @@ function Navbar() {
 
         <NavLink
           to="/login"
-          className="block px-4 py-2 text-primaryBg hover:bg-primaryOrange-dark focus:bg-primaryOrange-dark  hover:text-white focus:text-white"
+          className="block px-4 py-2 text-primaryBg hover:bg-blue-600 focus:bg-blue-600  hover:text-white focus:text-white"
         >
           Login
         </NavLink>
         <NavLink
           to="/register"
-          className="block px-4 py-2 text-primaryBg hover:bg-primaryOrange-dark focus:bg-primaryOrange-dark hover:text-white focus:text-white"
+          className="block px-4 py-2 text-primaryBg hover:bg-blue-600 focus:bg-blue-600 hover:text-white focus:text-white"
         >
           Signup
         </NavLink>

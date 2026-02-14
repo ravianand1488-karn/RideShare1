@@ -2,35 +2,36 @@ import React from "react";
 import {
   AiFillLinkedin,
   AiFillGithub,
+  AiFillInstagram,
   AiFillCopyrightCircle,
 } from "react-icons/ai";
 
 function Footer() {
   return (
     <>
-      <div className="flex flex-col md:flex-row justify-center md:justify-around justify-items-center w-2/3 mx-auto border-t-2 border-gray-500 mt-20 pb-12 select-none">
-        <div className="flex flex-col gap-y-2 text-black">
-          <h2 className="text-black p-4 md:text-2xl">
-            Request a Feature or Report a Bug.
+      <div className="flex flex-col md:flex-row justify-between items-center w-2/3 mx-auto border-t-2 border-gray-500 mt-20 pb-12 select-none">
+        <div className="flex flex-row items-center gap-x-4 text-black">
+          <h2 className="text-black p-0 md:text-xl font-bold">
+            Request a Feature/Report a Bug:
           </h2>
-          <button className="bg-white text-gray-800 rounded-full p-4 text-sm font-semibold md:text-xl hover:bg-primaryOrange-light hover:text-black hover:cursor-pointer transition-all duration-200">
+          <button className="bg-blue-500 text-white rounded-full px-6 py-2 text-sm font-semibold hover:bg-blue-600 hover:text-white hover:cursor-pointer transition-all duration-200">
             Report/Request
           </button>
         </div>
-        <div className="flex mt-4 justify-between">
+        <div className="flex justify-between items-center gap-x-8">
           <div className="flex flex-col gap-y-2 p-2 text-black">
             <h3
-              className={"hover:text-primaryOrange-light hover:cursor-pointer"}
+              className={"hover:text-blue-500 hover:cursor-pointer"}
             >
               Contact Us
             </h3>
             <h3
-              className={"hover:text-primaryOrange-light hover:cursor-pointer"}
+              className={"hover:text-blue-500 hover:cursor-pointer"}
             >
               About Us
             </h3>
             <h3
-              className={"hover:text-primaryOrange-light hover:cursor-pointer"}
+              className={"hover:text-blue-500 hover:cursor-pointer"}
             >
               Privacy Policy
             </h3>
@@ -39,18 +40,22 @@ function Footer() {
           <div className="flex flex-col gap-y-2 p-2 text-black">
             <AiFillLinkedin
               size={32}
-              className={"hover:text-primaryOrange-light hover:cursor-pointer"}
+              className={"hover:text-blue-500 hover:cursor-pointer"}
             />
             <AiFillGithub
               size={32}
-              className={"hover:text-primaryOrange-light hover:cursor-pointer"}
+              className={"hover:text-blue-500 hover:cursor-pointer"}
             />
-            
+            <AiFillInstagram
+              size={32}
+              className={"hover:text-blue-500 hover:cursor-pointer"}
+            />
+
           </div>
         </div>
       </div>
       <div className="flex justify-center gap-x-2 text-black p-4 select-none">
-        <div>2024 CarGo</div>
+        <div>2024 Ridesahare+</div>
         <div>
           <AiFillCopyrightCircle />
         </div>

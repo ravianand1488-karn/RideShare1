@@ -20,7 +20,7 @@ import { ToastContainer, toast } from 'react-toastify';
 
 function HomepageHero({ rides, setRides }) {
   const driverId = getUserId();
-  
+
   const emptyData = {
     from: "",
     to: "",
@@ -31,27 +31,27 @@ function HomepageHero({ rides, setRides }) {
     driverId: driverId,
   }
   const [formData, setFormData] = useState(emptyData);
-  const [ride,setRide] = useState({});
-  const [formDataCopy,seFormDataCopy] = useState();
+  const [ride, setRide] = useState({});
+  const [formDataCopy, seFormDataCopy] = useState();
   const [distance, setDistance] = useState("");
   const role = getUserRole();
-  const [isDataFetched,setIsDataFetched] = useState(false);
+  const [isDataFetched, setIsDataFetched] = useState(false);
 
   const [directions, setDirections] = useState(null);
-  const [center, setCenter] = useState({ lat: 0, lng: 0 }); // State to hold map center
+  const [center, setCenter] = useState({ lat: 20.5937, lng: 78.9629 }); // Center of India
   const autocompleteFromRef = useRef(null);
   const autocompleteToRef = useRef(null);
   const dateInputRef = useRef(null);
 
   const { isLoaded } = useJsApiLoader({
-    googleMapsApiKey: "AIzaSyDVPppkMKTKJdKzadu1Pd3WunqeKz5eSdY", // Replace with your Google Maps API key
+    googleMapsApiKey: process.env.REACT_APP_GOOGLE_MAPS_API_KEY,
     libraries: ["places"],
   });
   const [inputValues, setInputValues] = useState([""]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-        setFormData({
+    setFormData({
       ...formData,
       [name]: value,
     });
@@ -70,58 +70,58 @@ function HomepageHero({ rides, setRides }) {
     const newValues = inputValues.filter((_, i) => i !== index);
     setInputValues(newValues);
   };
-    useEffect(() => {
-      // Dynamically load the Razorpay script
-      const script = document.createElement('script');
-      script.src = "https://checkout.razorpay.com/v1/checkout.js";
-      script.async = true;
-      document.body.appendChild(script);
-      
-      return () => {
-        document.body.removeChild(script);
-      };
-    }, []);
-    const handlePaymentSuccess = async()=>{
-        const response = await axios.get(
-          `http://localhost:5000/api/ride/book?userId=${driverId}&rideId=${ride._id}&source=${formDataCopy.from}&destination=${formDataCopy.to}&passengers=${formDataCopy.passengers}`
-        );
-        console.log()
-        if (response.data.success) {
-          setRides(response.data.data);
-        }
-    }
+  useEffect(() => {
+    // Dynamically load the Razorpay script
+    const script = document.createElement('script');
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
 
-    
-    const handlePayment = () => {
-      console.log(ride.fare);
-      console.log(formDataCopy.passengers);
-      const payment_amount = Number(ride.fare) * Number(formDataCopy.passengers) *100;
-      console.log(payment_amount);
-      const options = {
-        key: "rzp_test_YJBXNlTk3aEt8i",  // Replace with your Razorpay Test Key ID
-        amount: payment_amount,               // Amount in the smallest currency unit (e.g., 50000 = ₹500)
-        currency: "INR",
-        name: "Cargo",
-        description: "Test Payment",
-        image: 'https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png',
-        handler: function (response) {
-          handlePaymentSuccess();
-        },
-        notes: {
-          address: "Hello World"
-        },
-        theme: {
-          color: "#F37254"
-        }
-      };
-  
-      const paymentObject = new window.Razorpay(options);
-      paymentObject.open();
+    return () => {
+      document.body.removeChild(script);
     };
-    const  handleBooking = (rideData)=>{
-      setRide(rideData);
-      handlePayment();
+  }, []);
+  const handlePaymentSuccess = async () => {
+    const response = await axios.get(
+      `http://localhost:5000/api/ride/book?userId=${driverId}&rideId=${ride._id}&source=${formDataCopy.from}&destination=${formDataCopy.to}&passengers=${formDataCopy.passengers}`
+    );
+    console.log()
+    if (response.data.success) {
+      setRides(response.data.data);
     }
+  }
+
+
+  const handlePayment = () => {
+    console.log(ride.fare);
+    console.log(formDataCopy.passengers);
+    const payment_amount = Number(ride.fare) * Number(formDataCopy.passengers) * 100;
+    console.log(payment_amount);
+    const options = {
+      key: "rzp_test_YJBXNlTk3aEt8i",  // Replace with your Razorpay Test Key ID
+      amount: payment_amount,               // Amount in the smallest currency unit (e.g., 50000 = ₹500)
+      currency: "INR",
+      name: "Ridesshare+",
+      description: "Test Payment",
+      image: 'https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png',
+      handler: function (response) {
+        handlePaymentSuccess();
+      },
+      notes: {
+        address: "Hello World"
+      },
+      theme: {
+        color: "#F37254"
+      }
+    };
+
+    const paymentObject = new window.Razorpay(options);
+    paymentObject.open();
+  };
+  const handleBooking = (rideData) => {
+    setRide(rideData);
+    handlePayment();
+  }
   const calculateRoute = async () => {
     // Calculate directions after submitting the form
     if (autocompleteFromRef.current && autocompleteToRef.current) {
@@ -181,21 +181,20 @@ function HomepageHero({ rides, setRides }) {
 
   const getDriverRides = async () => {
     const response = await axios.get(
-      `http://localhost:5000/api/ride?driverId=${
-        role == "Driver" ? driverId : null
+      `http://localhost:5000/api/ride?driverId=${role == "Driver" ? driverId : null
       }`
     );
     if (response.data.success) {
       setRides(response.data.data);
     }
   }
-  if(!isDataFetched){
-    if(role == "Driver"){
+  if (!isDataFetched) {
+    if (role == "Driver") {
       getDriverRides();
     }
     setIsDataFetched(true);
   }
-  
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -204,13 +203,13 @@ function HomepageHero({ rides, setRides }) {
         "http://localhost:5000/api/ride/",
         formData
       );
-      if(response.data.success){
+      if (response.data.success) {
         setFormData(emptyData);
         toast.success("Ride published Successfully!"); // Show success message
-        setRides(prev =>[ ...prev]);
+        setRides(prev => [...prev]);
         getDriverRides();
       }
-      
+
     } else {
       await calculateRoute();
       seFormDataCopy(formData);
@@ -262,7 +261,7 @@ function HomepageHero({ rides, setRides }) {
       <div className="absolute inset-0 bg-black opacity-30 z-0"></div>
 
       {/* Form Container with Extended Yellow Section */}
-      <div className="relative w-2/3 mx-auto bg-yellow-150 rounded-md z-10 my-7">
+      <div className="relative w-2/3 mx-auto bg-blue-100 rounded-md z-10 my-7">
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* From Location Field */}
           <div className="w-full bg-gray-100 py-3 px-8 flex items-center rounded-full">
@@ -307,7 +306,7 @@ function HomepageHero({ rides, setRides }) {
           {role == "Driver" ? (
             <div className="flex justify-center">
               <button
-                className="bg-primaryOrange-light hover:bg-primaryOrange-light text-white font-semibold py-2 px-4 rounded"
+                className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
                 onClick={() => calculateRoute()}
               >
                 Calculate Distance
@@ -374,7 +373,7 @@ function HomepageHero({ rides, setRides }) {
                     />
                     <button
                       type="button"
-                      className="bg-primaryOrange-light hover:bg-primaryOrange-light text-white font-semibold py-2 px-4 rounded"
+                      className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
                       onClick={() => removeInput(index)}
                     >
                       Remove
@@ -385,7 +384,7 @@ function HomepageHero({ rides, setRides }) {
               <div className="flex justify-center">
                 <button
                   type="button"
-                  className="bg-primaryOrange-light hover:bg-primaryOrange-light text-white font-semibold py-2 px-4 rounded"
+                  className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
                   onClick={() => addInput()}
                 >
                   Add
@@ -398,7 +397,7 @@ function HomepageHero({ rides, setRides }) {
           <div className="flex justify-center">
             <button
               type="submit"
-              className="bg-primaryOrange-light hover:bg-primaryOrange-light text-white font-semibold py-2 px-4 rounded"
+              className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
             >
               {role == "Driver" ? "Publish Ride" : "Search"}
             </button>
@@ -426,37 +425,37 @@ function HomepageHero({ rides, setRides }) {
         Distance: {distance} km
       </div>
       {role !== "Driver" && (
-  rides?.length === 0 ? (
-    <div>No Rides Found</div>
-  ) : (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 bg-gray-200 p-10 rounded-lg" style={{ zIndex: 999 }} >
-      {rides?.map((value, index) => (
-        <div
-          key={index}
-          className="border p-6 rounded-lg shadow hover:shadow-lg transition bg-white"
-        >
-          <h3 className="font-semibold text-xl">
-            {value.extsource} to {value.extdestination}
-          </h3>
-          <p>Starting from {value.fare}</p>
-          <p>AvailableSeats : {value.availableSeats}</p>
-          {value.route.map((routeValue, routeIndex) => (
-  <span key={routeIndex}>
-    {routeValue},{routeIndex < value.route.length - 1 ? ', ' : ''}
-  </span>
-))}
-<br/>
+        rides?.length === 0 ? (
+          <div>No Rides Found</div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 bg-gray-200 p-10 rounded-lg" style={{ zIndex: 999 }} >
+            {rides?.map((value, index) => (
+              <div
+                key={index}
+                className="border p-6 rounded-lg shadow hover:shadow-lg transition bg-white"
+              >
+                <h3 className="font-semibold text-xl">
+                  {value.extsource} to {value.extdestination}
+                </h3>
+                <p>Starting from {value.fare}</p>
+                <p>AvailableSeats : {value.availableSeats}</p>
+                {value.route.map((routeValue, routeIndex) => (
+                  <span key={routeIndex}>
+                    {routeValue},{routeIndex < value.route.length - 1 ? ', ' : ''}
+                  </span>
+                ))}
+                <br />
 
-          <button onClick={()=>handleBooking(value)} className="mt-4 px-4 py-2 bg-orange-500 text-white rounded">
-            Book Now
-          </button>
-        </div>
-      ))}
-    </div>
-  )
-)}
+                <button onClick={() => handleBooking(value)} className="mt-4 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded">
+                  Book Now
+                </button>
+              </div>
+            ))}
+          </div>
+        )
+      )}
 
-      <ToastContainer/>
+      <ToastContainer />
     </div>
 
   );

@@ -15,7 +15,7 @@ function LoginBox() {
   const [useridError, setuseridError] = useState(false);
   const [passwordError, setPasswordError] = useState(false);
   const [errors, setErrors] = useState([]);
-  const navigate=useNavigate()
+  const navigate = useNavigate()
 
   async function submitForm() {
     setErrors([]);
@@ -49,21 +49,21 @@ function LoginBox() {
       });
 
       // Assuming the API returns a success message or token
-      if(response.data.success){
+      if (response.data.success) {
         toast.success("Login successful!"); // Show success message
 
         localStorage.setItem("authToken", response.data.authToken);
         const role = getUserRole();
         if (role === 'SuperUser') {
           navigate('/superuser')
-        }else{
-         
-         navigate('/profile')
+        } else {
+
+          navigate('/profile')
         }
-      }else{
+      } else {
         toast.error(response.data.success); // Show error message
       }
-      
+
     } catch (error) {
       // Handle error response
       if (error.response) {
@@ -121,7 +121,7 @@ function LoginBox() {
           <div className="p-6 mb-0 text-center bg-white border-b-0 rounded-t-2xl text-gray-800 font-bold">
             <h5>Login </h5>
           </div>
-         {/* <div className="flex flex-col lg:flex-row justify-items-center gap-y-4 lg:gap-x-4 lg:justify-around m-4 mt-0">
+          {/* <div className="flex flex-col lg:flex-row justify-items-center gap-y-4 lg:gap-x-4 lg:justify-around m-4 mt-0">
             <div className="flex font-bold text-center justify-evenly p-6 lg:gap-x-4 text-gray-800 align-middle transition-all bg-transparent border border-gray-300 border-solid rounded-lg shadow-none cursor-pointer hover:scale-102 leading-pro ease-soft-in tracking-tight-soft hover:bg-primaryOrange-light hover:text-white hover:cursor-pointer duration-200">
               <BsGoogle size={24} />
               <h2>Continue with Google</h2>
@@ -173,7 +173,7 @@ function LoginBox() {
                 <button
                   type="button"
                   onClick={() => submitForm()}
-                  className="inline-block w-full px-6 py-3 mt-6 mb-2 font-bold text-center text-white uppercase align-middle transition-all bg-primaryOrange-light border-0 rounded-lg cursor-pointer hover:bg-primaryOrange-dark"
+                  className="inline-block w-full px-6 py-3 mt-6 mb-2 font-bold text-center text-white uppercase align-middle transition-all bg-blue-500 border-0 rounded-lg cursor-pointer hover:bg-blue-600"
                 >
                   Login
                 </button>
@@ -188,7 +188,7 @@ function LoginBox() {
           </div>
         </div>
       </div>
-      <ToastContainer/>
+      <ToastContainer />
       <Footer />
     </div>
   );

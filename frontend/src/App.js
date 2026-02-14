@@ -13,17 +13,17 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 const App = () => {
   return (
     <Router>
-          <div className="App bg-yellow-100 w-full h-screen" >
-            <Routes>
+      <div className="App bg-blue-50 w-full h-screen" >
+        <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/register" element={<RegisterBox />} />
           <Route path="/login" element={<LoginBox />} />
-          <Route path="/superuser" element={ 
+          <Route path="/superuser" element={
             <SuperUser />} />
           <Route
             path="/profile"
             element={
-              <Profile/>
+              <Profile />
             }
           />
           <Route path="*" element={<PNF />} />

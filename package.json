@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "start": "./frontend"
+    "start": "concurrently \"cd backend && npm start\" \"cd frontend && npm start\""
   },
   "dependencies": {
     "@heroicons/react": "^2.1.5",
